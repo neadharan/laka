@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Disconnection</title>
+
+<style>
+body{font-family:Arial;margin:20px;background:#a3db9c;}
+
+/* HEADER */
+header{
+  display:flex;
+  align-items:center;
+  margin-bottom:30px;
+}
+
+.logo{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  overflow:hidden;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.logo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.header-text{
+  flex:1;
+  text-align:center;
+}
+
+h1,h2,h3{margin:2px;}
+
+h1{color:blue;}
+h2{color:black;}
+h3{color:red;}
+
+.search-box{margin-bottom:20px;display:flex;gap:10px;flex-wrap:wrap;}
+
+input,button{
+  padding:8px;
+  font-size:14px;
+  transition:0.3s;
+}
+
+/* ✅ BUTTON HOVER ADDED */
+button:hover{
+  background:green;
+  color:white;
+  cursor:pointer;
+}
+
+table{width:100%;border-collapse:collapse;background:#cddbd3;margin-top:10px;}
+th,td{border:1px solid #ccc;padding:8px;text-align:center;}
+th{background:#1725e7;color:white;}
+.add-btn{background:green;color:#fff;cursor:pointer;}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">
+    <img src="logo.png" onerror="this.style.display='none'">
+  </div>
+
+  <div class="header-text">
+  <div class="header-text">
+    <h1>नेपाल  बिधुत प्राधिकरण</h1>
+    <h2>धरान वितरण केन्द्र </h2>
+    <h3>लाईन काटिने ग्राहकको  लिस्ट खोजि गर्नुहोस !!!</h3>
+  </div>
+
+</header>
+
+<div class="search-box">
+<input type="text" id="searchParam" placeholder="Consumer ID or Number">
+<input type="text" id="date" placeholder="( YYYY.MM.DD )">
+<button onclick="searchData()">Search</button>
+<button onclick="printReceipt()">Print</button>
+<button onclick="clearData()">Clear</button>
+</div>
+
+<table id="resultTable">
+<thead>
+<tr>
+<th>+</th>
+<th>ID</th>
+<th>SCNO</th>
+<th>NAME</th>
+<th>Status</th>
+<th>LOAD</th>
+<th>DUE MONTH</th>
+<th>AMOUNT</th>
+<th>25 %FINE</th>
+<th>RECONN.AMT</th>
+<th>TOTAL AMT</th>
+<th>DATE</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+
+<h3>Selected for Print</h3>
+<table id="printTable">
+<thead>
+<tr>
+<th>ID</th>
+<th>SCNO</th>
+<th>NAME</th>
+<th>Status</th>
+<th>DUE MONTH</th>
+<th>LOAD</th>
+<th>AMOUNT</th>
+<th>25 %FINE</th>
+<th>RECONN.AMT</th>
+<th>TOTAL AMT</th>
+<th>DATE</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzMa8-9Qv_oweWR37r39bUvwBlBAZOTaAs812XWJp-kIk1s5VetrGIYs6lOVocDHl-3Vw/exec";
+
+let selectedData = [];
+
+async function searchData(){
+  const searchParam = document.getElementById('searchParam').value.trim();
+  const date = document.getElementById('date').value.trim();
+
+  if(!date){
+    alert("Date required!");
+    return;
+  }
+
+  const url = new URL(SCRIPT_URL);
+  if(searchParam) url.searchParams.append('search', searchParam);
+  url.searchParams.append('date', date);
+
+  const res = await fetch(url);
+  const data = await res.json();
+
+  const tbody = document.querySelector('#resultTable tbody');
+  tbody.innerHTML = '';
+
+  data.forEach(row=>{
+    const tr = document.createElement('tr');
+
+    const addBtn = document.createElement('td');
+    addBtn.innerHTML = "+";
+    addBtn.className="add-btn";
+    addBtn.onclick = ()=>addData(row);
+
+    tr.appendChild(addBtn);
+
+    row.forEach(cell=>{
+      const td = document.createElement('td');
+      td.textContent = cell;
+      tr.appendChild(td);
+    });
+
+    tbody.appendChild(tr);
+  });
+}
+
+function addData(row){
+  const exists = selectedData.some(r => r[0] === row[0] && r[1] === row[1]);
+  if(exists){
+    alert("Data already added!");
+    return;
+  }
+  selectedData.push(row);
+  renderSelected();
+}
+
+function renderSelected(){
+  const tbody = document.querySelector('#printTable tbody');
+  tbody.innerHTML = '';
+
+  selectedData.forEach(row=>{
+    const tr = document.createElement('tr');
+
+    row.forEach(cell=>{
+      const td = document.createElement('td');
+      td.textContent = cell;
+      tr.appendChild(td);
+    });
+
+    tbody.appendChild(tr);
+  });
+}
+
+function clearData(){
+  selectedData = [];
+  renderSelected();
+}
+
+function printReceipt(){
+
+  if(selectedData.length==0){
+    alert("No data to print");
+    return;
+  }
+
+  const logo = "logo.png";
+
+  let html = `<html><head>
+  <style>
+  body{font-family:Arial;margin:0;}
+  .receipt{height:32vh;padding:8px;box-sizing:border-box;}
+
+  .header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+
+  .header-left{
+    display:flex;
+    align-items:center;
+  }
+
+  .header img{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    object-fit:cover;
+  }
+
+  .title{
+    text-align:center;
+    width:100%;
+    font-weight:bold;
+    font-size:14px;
+  }
+
+  .date-box{
+    font-size:12px;
+    white-space:nowrap;
+  }
+
+  table{width:100%;border-collapse:collapse;margin-top:5px;}
+  th,td{border:1px solid #000;padding:4px;font-size:11px;text-align:center;}
+
+  .sign{display:flex;margin-top:6px;font-size:11px;}
+  .left{width:33%;}
+  .center{width:33%;text-align:center;}
+  .right{width:33%;text-align:right;}
+
+  .footer{font-size:10px;margin-top:4px;}
+
+  .cut{border-top:2px dashed #000;margin:4px 0;}
+
+  </style></head><body>`;
+
+  selectedData.forEach((r,i)=>{
+
+    html += `
+    <div class="receipt">
+
+      <div class="header">
+
+        <div class="header-left">
+          <img src="${logo}" onerror="this.style.display='none'">
+        </div>
+
+        <div class="title">
+          नेपाल विद्युत प्राधिकरण<br>
+          धरान वितरण केन्द्र<br>
+          लाइन काटियकाे रसिद
+        </div>
+
+        <div class="date-box">
+          मिति: ${r[10]}
+        </div>
+
+      </div>
+
+      <table>
+        <tr>
+          <td>ग्राहक नम्बर</td>
+          <td>${r[1]}</td>
+          <td>ग्राहकाे नाम</td>
+          <td>${r[2]}</td>
+        </tr>
+        <tr>
+          <td>ग्राहक आईडी</td>
+          <td>${r[0]}</td>
+          <td>लोड</td>
+          <td>${r[4]}</td>
+        </tr>
+        <tr>
+          <td>स्थिति (Status)</td>
+          <td>${r[3]}</td>
+          <td>जम्मा महिना</td>
+          <td>${r[5]}</td>
+        </tr>
+      </table>
+
+      <table>
+        <tr>
+          <th>विल रकम</th>
+          <th>थप दस्तुर</th>
+          <th>अन्य</th>
+          <th>जम्मा रकम</th>
+        </tr>
+        <tr>
+          <td>${r[6]}</td>
+          <td>${r[7]}</td>
+          <td>${r[8]}</td>
+          <td>${r[9]}</td>
+        </tr>
+      </table>
+
+      <div class="sign">
+        <div class="left">तयार गर्ने ..........</div>
+        <div class="center">लेखा प्रमुख ..........</div>
+        <div class="right">केन्द्र प्रमुख .........</div>
+      </div>
+
+      <div class="footer">
+        सुचना तथा जानकारी ........<br>
+        १) लाईन काटिने सुचना प्रत्येक महिना मिटर रिडरले दिएको विलको पछाडी नम्बर ३ को बुदा (च) मा उल्लेखगरि जानकारी दिईएको ब्याहोरा अनुरोध छ ।<br>
+        २) लाईन काटिएपछी पुनः जडानको लागि कार्यालयमा गएर रकम बुझाउने समय सोमबार देखि बिहिबार सम्म दिनको २ बजे भित्रमा र शुक्रबार १२ बजे भित्रमा बुझाई सक्नु पर्ने छ   ।<br>
+        ३) लाईन काटिएपछी पुनः जडानको लागि Online (अनलाइन) भुक्तानी गर्न पाईने छैन कार्यालयमा उपस्थित भई रकम बुझाउनु पर्नेछ ।<br>
+        ४) लाईन काटिएको ग्राहक बाट रकम भुक्तानी भए पश्चात लाईन पुनः जडान गर्ने समय प्राधिकरणको बिधुत महसुल संकलन समय समाप्त पछी 
+        प्राधिकरणले प्राबिधिक कर्मचारिको अनुकुल मिलाई पुनः लाईन जडान कार्य गर्नेछ ,लाईन पुनः जडानमा कुनै समय सिमा रहने छैन ।<br>
+        
+      </div>
+
+    </div>
+    `;
+
+    if(i%3==0 || i%3==1){
+      html += `<div class="cut"></div>`;
+    }
+
+    if((i+1)%3==0){
+      html += `<div style="page-break-after:always;"></div>`;
+    }
+
+  });
+
+  html += `</body></html>`;
+
+  const w = window.open();
+  w.document.write(html);
+  w.print();
+}
+</script>
+
+</body>
+</html>
