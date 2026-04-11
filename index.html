@@ -220,12 +220,15 @@ function printReceipt(){
   body{font-family:Arial;margin:0;}
 
   
-  .receipt{
-    height:85mm;
-    padding:8px;
-    box-sizing:border-box;
-  }
+ .receipt{
+  padding:8px;
+  box-sizing:border-box;
 
+ 
+  min-height:85mm;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
   .header{
     display:flex;
     align-items:center;
@@ -266,7 +269,7 @@ function printReceipt(){
 
   .footer{font-size:10px;margin-top:4px;}
 
-  .cut{border-top:2px dashed #000;margin:3px 0;}
+  .cut{border-top:2px dashed #000;margin:2px 0;}
 
   </style></head><body>`;
 
