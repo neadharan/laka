@@ -50,7 +50,6 @@ input,button{
   transition:0.3s;
 }
 
-/* ✅ BUTTON HOVER ADDED */
 button:hover{
   background:green;
   color:white;
@@ -90,7 +89,6 @@ th{background:#1725e7;color:white;}
 <button onclick="printReceipt()">Print</button>
 <button onclick="clearData()">Clear</button>
 </div>
-
 
 <table id="resultTable">
 <thead>
@@ -220,7 +218,13 @@ function printReceipt(){
   let html = `<html><head>
   <style>
   body{font-family:Arial;margin:0;}
-  .receipt{height:32vh;padding:8px;box-sizing:border-box;}
+
+  
+  .receipt{
+    height:90mm;
+    padding:8px;
+    box-sizing:border-box;
+  }
 
   .header{
     display:flex;
@@ -262,7 +266,7 @@ function printReceipt(){
 
   .footer{font-size:10px;margin-top:4px;}
 
-  .cut{border-top:2px dashed #000;margin:4px 0;}
+  .cut{border-top:2px dashed #000;margin:1px 0;}
 
   </style></head><body>`;
 
