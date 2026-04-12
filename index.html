@@ -77,7 +77,7 @@ th{background:#1725e7;color:white;}
   <div class="header-text">
     <h1>नेपाल  बिधुत प्राधिकरण</h1>
     <h2>धरान वितरण केन्द्र </h2>
-    <h3>लाईन काटिने ग्राहकको  लिस्ट खोजि गर्नुहोस !!!</h3>
+    <h3>लाईन काटिने ग्राहकको  लिस्ट खोजि गर्नुहोस् !!!</h3>
   </div>
 
 </header>
@@ -219,6 +219,17 @@ function printReceipt(){
   <style>
   body{font-family:Arial;margin:0;}
 
+
+  @page{
+  size:A4;
+  margin:5mm;
+}
+
+body{
+  font-family:times new roman;
+  margin:0;
+}
+
   
  .receipt{
   padding:8px;
@@ -251,7 +262,7 @@ function printReceipt(){
     text-align:center;
     width:100%;
     font-weight:bold;
-    font-size:14px;
+    font-size:16px;
   }
 
   .date-box{
@@ -260,14 +271,14 @@ function printReceipt(){
   }
 
   table{width:100%;border-collapse:collapse;margin-top:5px;}
-  th,td{border:1px solid #000;padding:4px;font-size:11px;text-align:center;}
+  th,td{border:1px solid #000;padding:4px;font-size:14px;text-align:center;}
 
   .sign{display:flex;margin-top:6px;font-size:11px;}
   .left{width:33%;}
   .center{width:33%;text-align:center;}
   .right{width:33%;text-align:right;}
 
-  .footer{font-size:10px;margin-top:4px;}
+  .footer{font-size:11px;margin-top:4px;}
 
   .cut{border-top:2px dashed #000;margin:2px 0;}
 
@@ -285,9 +296,9 @@ function printReceipt(){
         </div>
 
         <div class="title">
-          नेपाल विद्युत प्राधिकरण<br>
+          नेपाल बिधुत प्राधिकरण<br>
           धरान वितरण केन्द्र<br>
-          लाइन काटियकाे रसिद
+          लाईन काटियकाे रसिद
         </div>
 
         <div class="date-box">
@@ -300,7 +311,7 @@ function printReceipt(){
         <tr>
           <td>ग्राहक नम्बर</td>
           <td>${r[1]}</td>
-          <td>ग्राहकाे नाम</td>
+          <td>ग्राहककाे नाम</td>
           <td>${r[2]}</td>
         </tr>
         <tr>
@@ -342,7 +353,7 @@ function printReceipt(){
         सुचना तथा जानकारी ........<br>
         १) लाईन काटिने सुचना प्रत्येक महिना मिटर रिडरले दिएको विलको पछाडी नम्बर ३ को बुदा (च) मा उल्लेखगरि जानकारी दिईएको ब्याहोरा अनुरोध छ ।<br>
         २) लाईन काटिएपछी पुनः जडानको लागि कार्यालयमा गएर रकम बुझाउने समय सोमबार देखि बिहिबार सम्म दिनको २ बजे भित्रमा र शुक्रबार १२ बजे भित्रमा बुझाई सक्नु पर्ने छ   ।<br>
-        ३) लाईन काटिएपछी पुनः जडानको लागि Online (अनलाइन) भुक्तानी गर्न पाईने छैन कार्यालयमा उपस्थित भई रकम बुझाउनु पर्नेछ ।<br>
+        ३) लाईन काटिएपछी पुनः जडानको लागि <b>Online</b> (अनलाइन) भुक्तानी गर्न पाईने छैन कार्यालयमा उपस्थित भई रकम बुझाउनु पर्नेछ ।<br>
         ४) लाईन काटिएको ग्राहक बाट रकम भुक्तानी भए पश्चात लाईन पुनः जडान गर्ने समय प्राधिकरणको बिधुत महसुल संकलन समय समाप्त पछी 
         प्राधिकरणले प्राबिधिक कर्मचारिको अनुकुल मिलाई पुनः लाईन जडान कार्य गर्नेछ ,लाईन पुनः जडानमा कुनै समय सिमा रहने छैन ।<br>
       </div>
