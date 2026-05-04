@@ -114,6 +114,7 @@ th{background:#1725e7;color:white;}
 <table id="printTable">
 <thead>
 <tr>
+<th>-</th>
 <th>ग्राहक आईडी </th>
 <th>ग्राहक नम्बर</th>
 <th>ग्राहकको नाम</th>
@@ -160,7 +161,9 @@ async function searchData(){
     const addBtn = document.createElement('td');
     addBtn.innerHTML = "+";
     addBtn.className="add-btn";
-    addBtn.onclick = ()=>addData(row);
+
+    
+    addBtn.onclick = ()=>addData(row, tr);
 
     tr.appendChild(addBtn);
 
@@ -174,13 +177,22 @@ async function searchData(){
   });
 }
 
-function addData(row){
+function addData(row, tr){
   const exists = selectedData.some(r => r[0] === row[0] && r[1] === row[1]);
   if(exists){
     alert("Data already added!");
     return;
   }
+
   selectedData.push(row);
+  renderSelected();
+
+  
+  tr.remove();
+}
+
+function removeData(index){
+  selectedData.splice(index,1);
   renderSelected();
 }
 
@@ -188,8 +200,17 @@ function renderSelected(){
   const tbody = document.querySelector('#printTable tbody');
   tbody.innerHTML = '';
 
-  selectedData.forEach(row=>{
+  selectedData.forEach((row,index)=>{
     const tr = document.createElement('tr');
+
+    // ❌ remove button
+    const removeBtn = document.createElement('td');
+    removeBtn.innerHTML = "-";
+    removeBtn.style.background="red";
+    removeBtn.style.color="#fff";
+    removeBtn.style.cursor="pointer";
+    removeBtn.onclick = ()=>removeData(index);
+    tr.appendChild(removeBtn);
 
     row.forEach(cell=>{
       const td = document.createElement('td');
@@ -351,11 +372,11 @@ body{
 
       <div class="footer">
         सुचना तथा जानकारी ........<br>
-        १) लाईन काटिने सुचना प्रत्येक महिना मिटर रिडरले दिएको विलको पछाडी ! नम्बर ३ को बुदा (च) मा उल्लेख गरि जानकारी दिईएको ब्यहोरा अनुरोध छ ।<br>
+        १) लाईन काटिने सुचना प्रत्येक महिना मिटर रिडरले दिएको विलको पछाडी नम्बर ३ को बुदा (च) मा उल्लेख गरि जानकारी दिईएको ब्यहोरा अनुरोध छ ।<br>
         २) लाईन काटिएपछी पुनः जडानको लागि कार्यालयमा गएर रकम बुझाउने समय सोमबार देखि बिहिबार सम्म दिनको २ बजे भित्रमा र शुक्रबार १२ बजे भित्रमा बुझाई सक्नु पर्ने छ   ।<br>
         ३) लाईन काटिएपछी पुनः जडानको लागि <b>Online</b> (अनलाइन) भुक्तानी गर्न पाईने छैन कार्यालयमा उपस्थित भई रकम बुझाउनु पर्नेछ ।<br>
         ४) लाईन काटिएको ग्राहक बाट रकम भुक्तानी भए पश्चात लाईन पुनः जडान गर्ने समय प्राधिकरणको बिधुत महसुल संकलन समय समाप्त पछी 
-        प्राधिकरणले प्राबिधिक कर्मचारीको अनुकुल मिलाई पुनः लाईन जडान कार्य गर्नेछ ,लाईन पुनः जडानमा कुनै समय सिमा रहने छैन ।<br>
+        प्राधिकरणले प्राबिधिक कर्मचारीको  अनुकुल मिलाई पुनः लाईन जडान कार्य गर्नेछ ,लाईन पुनः जडानमा कुनै समय सिमा रहने छैन ।<br>
       </div>
 
     </div>
