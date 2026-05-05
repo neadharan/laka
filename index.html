@@ -5,7 +5,7 @@
 <title>Disconnection</title>
 
 <style>
-body{font-family:Arial;margin:20px;background:#a3db9c;}
+body{font-family:Arial;margin:20px;background:#acbfe2;}
 
 /* HEADER */
 header{
@@ -136,6 +136,29 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzMa8-9Qv_oweWR37r39
 
 let selectedData = [];
 
+
+function updateCountDisplay(searchCount){
+  let s = document.getElementById("searchCount");
+  let p = document.getElementById("printCount");
+
+  if(!s){
+    s = document.createElement("div");
+    s.id = "searchCount";
+    s.style.fontWeight="bold";
+    document.querySelector("#resultTable").before(s);
+  }
+
+  if(!p){
+    p = document.createElement("div");
+    p.id = "printCount";
+    p.style.fontWeight="bold";
+    document.querySelector("#printTable").before(p);
+  }
+
+  s.innerHTML = "Search Data : " + searchCount;
+  p.innerHTML = "Print Data : " + selectedData.length;
+}
+
 async function searchData(){
   const searchParam = document.getElementById('searchParam').value.trim();
   const date = document.getElementById('date').value.trim();
@@ -175,6 +198,9 @@ async function searchData(){
 
     tbody.appendChild(tr);
   });
+
+  
+  updateCountDisplay(data.length);
 }
 
 function addData(row, tr){
@@ -189,11 +215,17 @@ function addData(row, tr){
 
   
   tr.remove();
+
+  
+  updateCountDisplay(document.querySelectorAll('#resultTable tbody tr').length);
 }
 
 function removeData(index){
   selectedData.splice(index,1);
   renderSelected();
+
+  
+  updateCountDisplay(document.querySelectorAll('#resultTable tbody tr').length);
 }
 
 function renderSelected(){
@@ -203,7 +235,7 @@ function renderSelected(){
   selectedData.forEach((row,index)=>{
     const tr = document.createElement('tr');
 
-    // ❌ remove button
+    
     const removeBtn = document.createElement('td');
     removeBtn.innerHTML = "-";
     removeBtn.style.background="red";
@@ -220,7 +252,11 @@ function renderSelected(){
 
     tbody.appendChild(tr);
   });
+
+  
+  updateCountDisplay(document.querySelectorAll('#resultTable tbody tr').length);
 }
+
 
 function clearData(){
   selectedData = [];
@@ -371,9 +407,9 @@ body{
       </div>
 
       <div class="footer">
-        सुचना तथा जानकारी ........<br>
+        <b>सुचना तथा जानकारी ........</b><br>
         १) लाईन काटिने सुचना प्रत्येक महिना मिटर रिडरले दिएको विलको पछाडी नम्बर ३ को बुदा (च) मा उल्लेख गरि जानकारी दिईएको ब्यहोरा अनुरोध छ ।<br>
-        २) लाईन काटिएपछी पुनः जडानको लागि कार्यालयमा गएर रकम बुझाउने समय सोमबार देखि बिहिबार सम्म दिनको २ बजे भित्रमा र शुक्रबार १२ बजे भित्रमा बुझाई सक्नु पर्ने छ   ।<br>
+        २) लाईन काटिएपछी पुनः जडानको लागि कार्यालयमा गएर रकम बुझाउने समय सोमबार देखि बिहिबार सम्म दिनको २ बजे भित्रमा र शुक्रबार १२ बजे भित्रमा बुझाई सक्नु पर्ने छ ।<br>
         ३) लाईन काटिएपछी पुनः जडानको लागि <b>Online</b> (अनलाइन) भुक्तानी गर्न पाईने छैन कार्यालयमा उपस्थित भई रकम बुझाउनु पर्नेछ ।<br>
         ४) लाईन काटिएको ग्राहक बाट रकम भुक्तानी भए पश्चात लाईन पुनः जडान गर्ने समय प्राधिकरणको बिधुत महसुल संकलन समय समाप्त पछी 
         प्राधिकरणले प्राबिधिक कर्मचारीको  अनुकुल मिलाई पुनः लाईन जडान कार्य गर्नेछ ,लाईन पुनः जडानमा कुनै समय सिमा रहने छैन ।<br>
